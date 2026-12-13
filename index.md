@@ -8,6 +8,8 @@ image: images/intro.png
 
 ## The Ruby Changes
 
+The [Ruby 4.1 changelog draft](4.1.html) is available for review.
+
 This site is dedicated to history of [Ruby language](https://www.ruby-lang.org/) evolution. Basically, it is just the same information that each Ruby version's [NEWS](https://github.com/ruby/ruby/blob/master/NEWS.md) file contains, just in more readable and informative manner.
 
 > <big>Latest version: <b><a href="4.0.html">4.0</a></b></big> ([3.4](3.4.html) − [3.3](3.3.html) − [3.2](3.2.html) − [3.1](3.1.html) − [3.0](3.0.html) − [2.7](2.7.html) − [2.6](2.6.html) −[2.5](2.5.html) − [2.4](2.4.html))<br/><br/>**[Ruby Evolution](evolution.html)**: bird-eye view on all significant changes 2.0−4.0, grouped by topic.

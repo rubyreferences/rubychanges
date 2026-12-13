@@ -97,6 +97,248 @@ chapters:
       path: "/evolution.html#freezing"
   - title: 'Appendix: Covered Ruby versions release dates'
     path: "/evolution.html#appendix-covered-ruby-versions-release-dates"
+- title: Ruby 4.1
+  path: "/4.1.html"
+  is_version: true
+  children:
+  - title: Highlights
+    path: "/4.1.html#highlights"
+  - title: Language changes
+    path: "/4.1.html#language-changes"
+    children:
+    - title: Method definitions and arguments
+      path: "/4.1.html#method-definitions-and-arguments"
+      children:
+      - title: Trailing commas in method parameters
+        path: "/4.1.html#trailing-commas-in-method-parameters"
+      - title: "<code>&amp;nil</code> in a method definition rejects blocks"
+        path: "/4.1.html#nil-in-a-method-definition-rejects-blocks"
+      - title: "<code>ruby2_keywords</code> is deprecated"
+        path: "/4.1.html#ruby2_keywords-is-deprecated"
+    - title: Method lookup and scope
+      path: "/4.1.html#method-lookup-and-scope"
+      children:
+      - title: "<code>Module#dup</code> and <code>#clone</code> preserve method scope"
+        path: "/4.1.html#moduledup-and-clone-preserve-method-scope"
+      - title: "<code>super</code> through refinements and mixins"
+        path: "/4.1.html#super-through-refinements-and-mixins"
+      - title: Deprecated lookup rules for <code>alias</code> and <code>Module#alias_method</code>
+        path: "/4.1.html#deprecated-lookup-rules-for-alias-and-modulealias_method"
+    - title: Ruby checks entire statement lists and branches for void values
+      path: "/4.1.html#ruby-checks-entire-statement-lists-and-branches-for-void-values"
+  - title: Core classes and modules
+    path: "/4.1.html#core-classes-and-modules"
+    children:
+    - title: "<code>Kernel#autoload_relative</code> and <code>Module#autoload_relative</code>"
+      path: "/4.1.html#kernelautoload_relative-and-moduleautoload_relative"
+    - title: Class and Module
+      path: "/4.1.html#class-and-module"
+      children:
+      - title: "<code>Class.allocate</code> raises <code>TypeError</code>"
+        path: "/4.1.html#classallocate-raises-typeerror"
+      - title: "<code>Module#descendants</code>"
+        path: "/4.1.html#moduledescendants"
+      - title: "<code>Module#method_defined?</code> can include private methods"
+        path: "/4.1.html#modulemethod_defined-can-include-private-methods"
+    - title: "<code>Integer#bit_count</code>"
+      path: "/4.1.html#integerbit_count"
+    - title: Strings, symbols, and regexps
+      path: "/4.1.html#strings-symbols-and-regexps"
+      children:
+      - title: Bit operations on <code>String</code>
+        path: "/4.1.html#bit-operations-on-string"
+      - title: "<code>String#tr</code> accepts replacement strings"
+        path: "/4.1.html#stringtr-accepts-replacement-strings"
+      - title: "<code>String#crypt</code> is deprecated"
+        path: "/4.1.html#stringcrypt-is-deprecated"
+      - title: "<code>Symbol#to_s</code> returns a frozen string"
+        path: "/4.1.html#symbolto_s-returns-a-frozen-string"
+      - title: "<code>Regexp.new</code> returns a frozen regexp"
+        path: "/4.1.html#regexpnew-returns-a-frozen-regexp"
+      - title: "<code>MatchData#integer_at</code>"
+        path: "/4.1.html#matchdatainteger_at"
+      - title: Binary data
+        path: "/4.1.html#binary-data"
+        children:
+        - title: Binary data with <code>Array#pack</code>, <code>String#unpack</code>,
+            and <code>#unpack1</code>
+          path: "/4.1.html#binary-data-with-arraypack-stringunpack-and-unpack1"
+        - title: "<code>String#unpack</code> and <code>#unpack1</code> accept a negative
+            <code>offset:</code>"
+          path: "/4.1.html#stringunpack-and-unpack1-accept-a-negative-offset"
+    - title: Collections and enumeration
+      path: "/4.1.html#collections-and-enumeration"
+      children:
+      - title: "<code>Range#clamp</code>"
+        path: "/4.1.html#rangeclamp"
+      - title: "<code>Array#index</code>, <code>#find_index</code>, and <code>#rindex</code>
+          accept <code>offset:</code>"
+        path: "/4.1.html#arrayindex-find_index-and-rindex-accept-offset"
+      - title: "<code>Set#to_set</code>, <code>Range#to_set</code>, and <code>Enumerable#to_set</code>
+          reject positional arguments"
+        path: "/4.1.html#setto_set-rangeto_set-and-enumerableto_set-reject-positional-arguments"
+      - title: "<code>Enumerator::Lazy#tap_each</code>"
+        path: "/4.1.html#enumeratorlazytap_each"
+      - title: "<code>ENV.fetch_values</code>"
+        path: "/4.1.html#envfetch_values"
+    - title: "<code>AbstractMethodError</code>"
+      path: "/4.1.html#abstractmethoderror"
+    - title: "<code>Proc#refined</code>"
+      path: "/4.1.html#procrefined"
+    - title: Source code introspection
+      path: "/4.1.html#source-code-introspection"
+      children:
+      - title: "<code>Ruby::Prism</code>"
+        path: "/4.1.html#rubyprism"
+      - title: Syntax trees
+        path: "/4.1.html#syntax-trees"
+        children:
+        - title: "<code>Method#syntax_tree</code>, <code>UnboundMethod#syntax_tree</code>,
+            and <code>Proc#syntax_tree</code>"
+          path: "/4.1.html#methodsyntax_tree-unboundmethodsyntax_tree-and-procsyntax_tree"
+        - title: "<code>Thread::Backtrace::Location#syntax_tree</code>"
+          path: "/4.1.html#threadbacktracelocationsyntax_tree"
+      - title: Source ranges
+        path: "/4.1.html#source-ranges"
+        children:
+        - title: "<code>Method#source_range</code>, <code>UnboundMethod#source_range</code>,
+            and <code>Proc#source_range</code>"
+          path: "/4.1.html#methodsource_range-unboundmethodsource_range-and-procsource_range"
+        - title: "<code>Thread::Backtrace::Location#source_range</code>"
+          path: "/4.1.html#threadbacktracelocationsource_range"
+    - title: Filesystem and IO
+      path: "/4.1.html#filesystem-and-io"
+      children:
+      - title: "<code>Dir.glob</code> follows directory symlinks with <code>***/</code>"
+        path: "/4.1.html#dirglob-follows-directory-symlinks-with-"
+      - title: "<code>Dir.scan</code> and <code>Dir#scan</code>"
+        path: "/4.1.html#dirscan-and-dirscan"
+      - title: "<code>Dir.mkdir</code>, <code>.rmdir</code>, <code>File.unlink</code>,
+          and <code>.delete</code> can operate on directory trees"
+        path: "/4.1.html#dirmkdir-rmdir-fileunlink-and-delete-can-operate-on-directory-trees"
+      - title: "<code>IO::Buffer</code>"
+        path: "/4.1.html#iobuffer"
+        children:
+        - title: "<code>#read</code>, <code>#write</code>, <code>#pread</code>, and
+            <code>#pwrite</code> take offset before length and return short transfers"
+          path: "/4.1.html#read-write-pread-and-pwrite-take-offset-before-length-and-return-short-transfers"
+        - title: "<code>#advance</code>"
+          path: "/4.1.html#advance"
+        - title: "<code>#source</code>"
+          path: "/4.1.html#source"
+        - title: "<code>#bit_count</code>"
+          path: "/4.1.html#bit_count"
+        - title: "<code>IO::Buffer::MAP_ALIGNMENT</code>"
+          path: "/4.1.html#iobuffermap_alignment"
+    - title: Concurrency
+      path: "/4.1.html#concurrency"
+      children:
+      - title: "<code>Thread::Monitor</code>"
+        path: "/4.1.html#threadmonitor"
+      - title: "<code>Thread#thread_variable_set</code> deletes the key when given
+          <code>nil</code>"
+        path: "/4.1.html#threadthread_variable_set-deletes-the-key-when-given-nil"
+      - title: "<code>Ractor</code> improvements"
+        path: "/4.1.html#ractor-improvements"
+        children:
+        - title: "<code>Ractor::Port#receive</code>, <code>Ractor.receive</code>,
+            and <code>.select</code> accept <code>timeout:</code>"
+          path: "/4.1.html#ractorportreceive-ractorreceive-and-select-accept-timeout"
+        - title: "<code>Ractor#monitor</code> sends <code>[ractor, status]</code>
+            instead of a status symbol"
+          path: "/4.1.html#ractormonitor-sends-ractor-status-instead-of-a-status-symbol"
+        - title: "<code>Ractor#alive?</code>"
+          path: "/4.1.html#ractoralive"
+        - title: "<code>Ractor#value</code> returns the worker’s result only once"
+          path: "/4.1.html#ractorvalue-returns-the-workers-result-only-once"
+        - title: "<code>Ractor.new</code> can capture shareable variables"
+          path: "/4.1.html#ractornew-can-capture-shareable-variables"
+        - title: Classes and modules belong to their creating <code>Ractor</code>
+          path: "/4.1.html#classes-and-modules-belong-to-their-creating-ractor"
+        - title: "<code>Kernel#load</code> runs on the main Ractor"
+          path: "/4.1.html#kernelload-runs-on-the-main-ractor"
+        - title: Additional <code>Ractor</code> compatibility changes
+          path: "/4.1.html#additional-ractor-compatibility-changes"
+      - title: "<code>Fiber::Scheduler</code>"
+        path: "/4.1.html#fiberscheduler"
+        children:
+        - title: "<code>Fiber::Scheduler#fiber_interrupt</code> is required"
+          path: "/4.1.html#fiberschedulerfiber_interrupt-is-required"
+        - title: "<code>Fiber::Scheduler#io_read</code>, <code>#io_write</code>, <code>#io_pread</code>,
+            and <code>#io_pwrite</code> change transfer arguments"
+          path: "/4.1.html#fiberschedulerio_read-io_write-io_pread-and-io_pwrite-change-transfer-arguments"
+    - title: Internals
+      path: "/4.1.html#internals"
+      children:
+      - title: Per-Ractor garbage collection and changes to <code>GC</code> and <code>ObjectSpace</code>
+        path: "/4.1.html#per-ractor-garbage-collection-and-changes-to-gc-and-objectspace"
+      - title: "<code>GC.stat</code> and <code>GC.stat_heap</code> report new statistics"
+        path: "/4.1.html#gcstat-and-gcstat_heap-report-new-statistics"
+      - title: "<code>GC::Profiler.configure</code> and <code>.raw_data</code>"
+        path: "/4.1.html#gcprofilerconfigure-and-raw_data"
+      - title: "<code>ObjectSpace._id2ref</code> and <code>.count_nodes</code> were
+          removed"
+        path: "/4.1.html#objectspace_id2ref-and-count_nodes-were-removed"
+      - title: "<code>RubyVM::InstructionSequence.load_from_binary</code> accepts
+          file paths"
+        path: "/4.1.html#rubyvminstructionsequenceload_from_binary-accepts-file-paths"
+  - title: Standard library
+    path: "/4.1.html#standard-library"
+    children:
+    - title: Version updates
+      path: "/4.1.html#version-updates"
+    - title: Standard library content changes
+      path: "/4.1.html#standard-library-content-changes"
+      children:
+      - title: Default gems that became bundled
+        path: "/4.1.html#default-gems-that-became-bundled"
+      - title: Removals
+        path: "/4.1.html#removals"
+    - title: Networking
+      path: "/4.1.html#networking"
+      children:
+      - title: "<code>TCPSocket.new</code> uses Happy Eyeballs v2 on Windows"
+        path: "/4.1.html#tcpsocketnew-uses-happy-eyeballs-v2-on-windows"
+      - title: Socket compatibility
+        path: "/4.1.html#socket-compatibility"
+      - title: <code>require "net/http"</code> no longer loads <code>Resolv</code>
+        path: "/4.1.html#require-nethttp-no-longer-loads-resolv"
+      - title: "<code>Resolv</code> reads Windows DNS settings from the registry"
+        path: "/4.1.html#resolv-reads-windows-dns-settings-from-the-registry"
+    - title: Other changes
+      path: "/4.1.html#other-changes"
+      children:
+      - title: OpenSSL
+        path: "/4.1.html#openssl"
+      - title: Coverage result keys are frozen
+        path: "/4.1.html#coverage-result-keys-are-frozen"
+      - title: "<code>Psych</code> can use libfyaml"
+        path: "/4.1.html#psych-can-use-libfyaml"
+      - title: "<code>Shellwords.split</code> handles line continuations"
+        path: "/4.1.html#shellwordssplit-handles-line-continuations"
+      - title: "<code>Etc.getlogin</code> uses the startup login name on Windows"
+        path: "/4.1.html#etcgetlogin-uses-the-startup-login-name-on-windows"
+      - title: Windows system library changes
+        path: "/4.1.html#windows-system-library-changes"
+  - title: CRuby implementation and platform changes
+    path: "/4.1.html#cruby-implementation-and-platform-changes"
+    children:
+    - title: Lazy loading for error display
+      path: "/4.1.html#lazy-loading-for-error-display"
+    - title: "<code>RUBY_MAX_CPU</code> defaults to the CPU count"
+      path: "/4.1.html#ruby_max_cpu-defaults-to-the-cpu-count"
+    - title: Sorting in <code>Array</code> and <code>Enumerable</code> uses mergesort
+      path: "/4.1.html#sorting-in-array-and-enumerable-uses-mergesort"
+    - title: Per-Ractor garbage collection in CRuby
+      path: "/4.1.html#per-ractor-garbage-collection-in-cruby"
+    - title: GC heap tuning uses byte counts
+      path: "/4.1.html#gc-heap-tuning-uses-byte-counts"
+    - title: M:N thread scheduling options in <code>RUBY_MN_THREADS</code>
+      path: "/4.1.html#mn-thread-scheduling-options-in-ruby_mn_threads"
+    - title: Windows limits and platform requirements
+      path: "/4.1.html#windows-limits-and-platform-requirements"
+    - title: JIT updates
+      path: "/4.1.html#jit-updates"
 - title: Ruby 4.0
   path: "/4.0.html"
   is_version: true
