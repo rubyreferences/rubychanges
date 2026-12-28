@@ -274,8 +274,8 @@ chapters:
         path: "/4.1.html#per-ractor-garbage-collection-and-changes-to-gc-and-objectspace"
       - title: "<code>GC.stat</code> and <code>GC.stat_heap</code> report new statistics"
         path: "/4.1.html#gcstat-and-gcstat_heap-report-new-statistics"
-      - title: "<code>GC.auto_compact</code> is experimental"
-        path: "/4.1.html#gcauto_compact-is-experimental"
+      - title: "<code>GC.auto_compact</code> is marked experimental"
+        path: "/4.1.html#gcauto_compact-is-marked-experimental"
       - title: "<code>GC::Profiler.configure</code> and <code>.raw_data</code>"
         path: "/4.1.html#gcprofilerconfigure-and-raw_data"
       - title: "<code>ObjectSpace._id2ref</code> and <code>.count_nodes</code> were
@@ -623,6 +623,9 @@ chapters:
     - title: Strings and regexps
       path: "/3.3.html#strings-and-regexps"
       children:
+      - title: "<code>Regexp.new</code> and <code>.compile</code> reject a third positional
+          argument"
+        path: "/3.3.html#regexpnew-and-compile-reject-a-third-positional-argument"
       - title: "<code>String#bytesplice</code>: new arguments to select a portion
           of the replacement string"
         path: "/3.3.html#stringbytesplice-new-arguments-to-select-a-portion-of-the-replacement-string"
