@@ -47,7 +47,7 @@ def branch_status(version, pending:, checked:)
                 when 'eol' then return "#{label} is EOL"
                 else raise "Unknown status for Ruby #{version}: #{maintenance.inspect}"
                 end
-  %(<span title="Last checked #{checked.strftime(DATE_FORMAT)}">#{label} #{description}</span>)
+  "#{label} #{description} <small>(last checked #{checked.strftime(DATE_FORMAT)})</small>"
 end
 
 checked = Date.today
