@@ -1,7 +1,7 @@
 ---
 title: Ruby Evolution
 prev: /
-next: 4.0
+next: 4.1
 description: A very brief list of new significant features that emerged in Ruby programming language since version 2.0 (2013).
 image: images/evolution.png
 ---
@@ -77,6 +77,7 @@ As Ruby is highly object-oriented language, most of the changes can be associate
 * [3.4](3.4.md#removals) Language changes: Removals (—)
 * [3.4](3.4.md#cruby-implementation-changes) CRuby Implementation changes (—)
 * [4.0](4.0.md#removals) Language changes: Removals (—)
+* [4.1](4.1.md#windows-limits-and-platform-requirements) CRuby implementation and platform changes: Windows limits and platform requirements (—)
 -->
 
 ## Expressions
@@ -92,8 +93,9 @@ As Ruby is highly object-oriented language, most of the changes can be associate
 * [2.4](2.4.md#toplevel-return) Toplevel `return` to stop interpreting the file immediately; useful for cases like platform-specific classes, where instead of wrapping the whole file in `if SOMETHING_SUPPORTED...`, you can just `return unless SOMETHING_SUPPORTED` at the beginning.
 
 <!--
-* [3.2](3.2.md#constant-assignment-evaluation-order-changed) Language changes: Constant assignment evaluation order changed (—)
 * [3.1](3.1.md#multiple-assignment-evaluation-order-change) Multiple assignment evaluation order change (—)
+* [3.2](3.2.md#constant-assignment-evaluation-order-changed) Language changes: Constant assignment evaluation order changed (—)
+* [4.1](4.1.md#ruby-checks-entire-statement-lists-and-branches-for-void-values) Language changes: Ruby checks entire statement lists and branches for void values (—)
 
 -->
 
@@ -158,6 +160,7 @@ As Ruby is highly object-oriented language, most of the changes can be associate
 * **2.3** [#loop](https://docs.ruby-lang.org/en/2.3.0/Kernel.html#method-i-loop): when stopped by a `StopIteration` exception, returns what the enumerator has returned instead of `nil`
 * [2.5](2.5.md#pp) [#pp](https://docs.ruby-lang.org/en/2.5.0/Kernel.html#method-i-pp) debug printing method is available without `require 'pp'`
 * [3.1](3.1.md#kernelload-module-as-a-second-argument) [#load](https://docs.ruby-lang.org/en/3.1/Kernel.html#method-i-load) allows to pass module as a second argument, to load code inside module specified
+* [4.1](4.1.md#kernelautoload_relative-and-moduleautoload_relative) [Kernel#autoload_relative](https://docs.ruby-lang.org/en/4.1/Kernel.html#method-i-autoload_relative) and [Module#autoload_relative](https://docs.ruby-lang.org/en/4.1/Module.html#method-i-autoload_relative) resolve autoload paths relative to the file that registers the constant.
 
 
 <!--
@@ -277,10 +280,14 @@ end
   end
   ```
 * [3.3](3.3.md#moduleset_temporary_name) **[Module#set_temporary_name](https://docs.ruby-lang.org/en/3.3/Module.html#method-i-set_temporary_name)** to set a human-readable name for a module without assigning it to a constant.
+* [4.1](4.1.md#moduledescendants) **[Module#descendants](https://docs.ruby-lang.org/en/4.1/Module.html#method-i-descendants)** lists direct and indirect descendants through inheritance, inclusion, and prepending.
+* [4.1](4.1.md#modulemethod_defined-can-include-private-methods) [Module#method_defined?](https://docs.ruby-lang.org/en/4.1/Module.html#method-i-method_defined-3F) can include private methods with a third argument.
 
 
 <!--
 * **2.0** `#define_method` accepts a UnboundMethod from a Module.
+* [4.1](4.1.md#moduledup-and-clone-preserve-method-scope) Language changes: Method lookup and scope: `Module#dup` and `#clone` preserve method scope (—)
+* [4.1](4.1.md#classallocate-raises-typeerror) Core classes and modules: Class and Module: `Class.allocate` raises `TypeError` (—)
 -->
 
 ## Methods
@@ -375,6 +382,13 @@ This section lists changes in how methods are defined and invoked, as well as ne
   ```
   * [3.3](3.3.md#anonymous-parameters-forwarding-inside-blocks-are-disallowed) Anonymous parameters forwarding inside blocks are disallowed, when the block also has anonymous parameters.
 * [3.4](3.4.md#nil-unpacks-into-empty-keyword-arguments) `**nil` [unpacks](https://docs.ruby-lang.org/en/4.0/syntax/calling_methods_rdoc.html#label-Unpacking+Keyword+Arguments) into empty keyword arguments.
+* [4.1](4.1.md#trailing-commas-in-method-parameters) Method definitions allow a trailing comma in the parameter list.
+* [4.1](4.1.md#nil-in-a-method-definition-rejects-blocks) **`&nil` declares that a method takes no block**. Passing one raises `ArgumentError`.
+  ```ruby
+  def version(&nil) = "1.0"
+  version { } # ArgumentError: no block accepted
+  ```
+* [4.1](4.1.md#ruby2_keywords-is-deprecated) `ruby2_keywords` is deprecated. Use `...` to forward all arguments and the block.
 
 <!--
 * [3.1](3.1.md#inside-endless-method-definitions-method-calls-without-parenthesis-are-allowed) Inside "endless" method definitions, method calls without parenthesis are allowed (— ([doc/syntax/methods.rdoc](https://docs.ruby-lang.org/en/3.1/syntax/methods_rdoc.html) doesn't mention new or old behavior.))
@@ -382,6 +396,7 @@ This section lists changes in how methods are defined and invoked, as well as ne
 * [3.2](3.2.md#keyword-argument-separation-leftovers) Language changes: Keyword argument separation leftovers (—)
 * [3.4](3.4.md#objectsingleton_method-includes-methods-from-prependedincluded-modules) Core classes and modules: `Object#singleton_method`: includes methods from prepended/included modules ([Object#singleton_method](https://docs.ruby-lang.org/en/4.0/Object.html#method-i-singleton_method))
 * [4.0](4.0.md#nil-no-longer-calls-nilto_a) Language changes: `*nil` no longer calls `nil.to_a` ([Calling Methods: Unpacking Positional Arguments](https://docs.ruby-lang.org/en/4.0/syntax/calling_methods_rdoc.html#label-Unpacking+Positional+Arguments))
+* [4.1](4.1.md#deprecated-lookup-rules-for-alias-and-modulealias_method) Language changes: Method lookup and scope: Deprecated lookup rules for `alias` and `Module#alias_method` (—)
 -->
 
 ## Procs, blocks and `Proc` class
@@ -471,6 +486,7 @@ Included in many classes to implement comparison methods. Once class defines a m
   ```ruby
   '1.E2'.to_f #=> 100.0
   ```
+* [4.1](4.1.md#integerbit_count) [Integer#bit_count](https://docs.ruby-lang.org/en/4.1/Integer.html#method-i-bit_count) counts the set bits in a non-negative integer.
 
 ### `Math`
 
@@ -543,11 +559,21 @@ Included in many classes to implement comparison methods. Once class defines a m
   Regexp.new('foo', 'im') #=> /foo/im
   ```
 * [3.2](3.2.md#regexp-redos-vulnerability-prevention) ReDoS vulnerability prevention: [Regexp.timeout](https://docs.ruby-lang.org/en/3.2/Regexp.html#method-c-timeout), [Regexp.timeout=](https://docs.ruby-lang.org/en/3.2/Regexp.html#method-c-timeout-3D), [Regexp.new](https://docs.ruby-lang.org/en/3.2/Regexp.html#method-c-new) (`timeout:` keyword argument), [Regexp.linear_time?](https://docs.ruby-lang.org/en/3.2/Regexp.html#method-c-linear_time-3F).
+* [3.3](3.3.md#regexpnew-and-compile-reject-a-third-positional-argument) [Regexp.new](https://docs.ruby-lang.org/en/3.3/Regexp.html#method-c-new) and [Regexp.compile](https://docs.ruby-lang.org/en/3.3/Regexp.html#method-c-compile) reject a third positional argument. Use `Regexp::NOENCODING` for the `/n` flag.
 * [3.3](3.3.md#stringbytesplice-new-arguments-to-select-a-portion-of-the-replacement-string) [String#bytesplice](https://docs.ruby-lang.org/en/3.3/String.html#method-i-bytesplice): additional arguments to select a portion of the inserted string.
 * [3.3](3.3.md#matchdatanamed_captures-symbolize_names-argument) [MatchData#named_captures](https://docs.ruby-lang.org/en/3.3/MatchData.html#method-i-named_captures): `symbolize_names:` argument.
 * [3.4](3.4.md#stringappend_as_bytes) [String#append_as_bytes](https://docs.ruby-lang.org/en/4.0/String.html#method-i-append_as_bytes)
 * [3.4](3.4.md#matchdatabytebegin-and-byteend-have-been-added) [MatchData#bytebegin](https://docs.ruby-lang.org/en/4.0/MatchData.html#method-i-bytebegin) and [MatchData#byteend](https://docs.ruby-lang.org/en/4.0/MatchData.html#method-i-byteend)
 * [4.0](4.0.md#string-stripping-methods-now-accept-what-characters-to-strip) [String#strip](https://docs.ruby-lang.org/en/4.0/String.html#method-i-strip) and related methods  now accept characters selectors to strip
+* [4.1](4.1.md#bit-operations-on-string) **Strings can serve as bitmaps**. Read and write fields with [String#bit_get](https://docs.ruby-lang.org/en/4.1/String.html#method-i-bit_get) and [String#bit_put](https://docs.ruby-lang.org/en/4.1/String.html#method-i-bit_put), count bits with [String#bit_count](https://docs.ruby-lang.org/en/4.1/String.html#method-i-bit_count), and combine bitmaps with [String#bitwise_and](https://docs.ruby-lang.org/en/4.1/String.html#method-i-bitwise_and).
+* [4.1](4.1.md#stringtr-accepts-replacement-strings) [String#tr](https://docs.ruby-lang.org/en/4.1/String.html#method-i-tr) accepts a hash mapping single characters to strings.
+  ```ruby
+  "cm²".tr("²" => "^2") #=> "cm^2"
+  ```
+* [4.1](4.1.md#stringcrypt-is-deprecated) [String#crypt](https://docs.ruby-lang.org/en/4.1/String.html#method-i-crypt) is deprecated and scheduled for removal in Ruby 4.2.
+* [4.1](4.1.md#matchdatainteger_at) [MatchData#integer_at](https://docs.ruby-lang.org/en/4.1/MatchData.html#method-i-integer_at) converts a capture to an integer, with an optional radix.
+* [4.1](4.1.md#binary-data-with-arraypack-stringunpack-and-unpack1) [Array#pack](https://docs.ruby-lang.org/en/4.1/Array.html#method-i-pack), [String#unpack](https://docs.ruby-lang.org/en/4.1/String.html#method-i-unpack), and [String#unpack1](https://docs.ruby-lang.org/en/4.1/String.html#method-i-unpack1) support signed and unsigned LEB128 integers and alignment directives. Unpacking with `^` returns the current byte offset.
+* [4.1](4.1.md#stringunpack-and-unpack1-accept-a-negative-offset) [String#unpack](https://docs.ruby-lang.org/en/4.1/String.html#method-i-unpack) and [#unpack1](https://docs.ruby-lang.org/en/4.1/String.html#method-i-unpack1) accept negative `offset:` values to count bytes back from the end.
 
 <!--
 * **2.0** Switch Regexp engine to [Onigmo](https://github.com/k-takata/Onigmo)
@@ -717,15 +743,16 @@ Included in many classes to implement comparison methods. Once class defines a m
   * <span class="ruby-version">[3.1](3.1.md#enumerabletally-now-accepts-an-optional-hash-to-count)</span> [#tally](https://docs.ruby-lang.org/en/3.1/Enumerable.html#method-i-tally) accepts an optional hash to append results to
 * [2.7](2.7.md#enumeratorlazyeager) [Enumerator::Lazy#eager](https://ruby-doc.org/core-2.7.0/Enumerator/Lazy.html#method-i-eager)
 * [2.7](2.7.md#enumeratoryielderto_proc) [Enumerator::Yielder#to_proc](https://ruby-doc.org/core-2.7.0/Enumerator/Yielder.html#method-i-to_proc)
-* [3.1](3.1.md#enumerablecompact-and-enumeratorlazycompact) [Enumerable#compact](https://docs.ruby-lang.org/en/3.1/Enumerable.html#method-i-compact)
+* [3.1](3.1.md#enumerablecompact-and-enumeratorlazycompact) [Enumerable#compact](https://docs.ruby-lang.org/en/3.1/Enumerable.html#method-i-compact) and [Enumerator::Lazy#compact](https://docs.ruby-lang.org/en/3.1/Enumerator/Lazy.html#method-i-compact) drop `nil` values.
 * [3.2](3.2.md#enumeratorproduct) [Enumerator.product](https://docs.ruby-lang.org/en/3.2/Enumerator.html#method-c-product) introduced to create a cross-product of `Enumerable`-alike objects.
+* [4.1](4.1.md#enumeratorlazytap_each) [Enumerator::Lazy#tap_each](https://docs.ruby-lang.org/en/4.1/Enumerator/Lazy.html#method-i-tap_each) runs a block for each element as it passes through a lazy chain.
 
 
 <!--
 * **2.3** `#chunk` and `#slice_before` no longer takes the `initial_state` argument
 * [2.4](2.4.md#enumerablechunk-without-a-block-returns-an-enumerator) [Enumerable#chunk](https://ruby-doc.org/core-2.4.0/Enumerable.html#method-i-chunk) without a block returns an `Enumerator`
 * [3.1](3.1.md#enumerableeach_cons-and-each_slice-return-a-receiver) `#each_cons` and `#each_slice` return a receiver ([Enumerable#each_cons](https://docs.ruby-lang.org/en/3.1/Enumerable.html#method-i-each_cons), [Enumerable#each_slice](https://docs.ruby-lang.org/en/3.1/Enumerable.html#method-i-each_slice))
-* [3.1](3.1.md#enumerablecompact-and-enumeratorlazycompact) `Enumerator::Lazy#compact` ([Enumerable#compact](https://docs.ruby-lang.org/en/3.1/Enumerable.html#method-i-compact), [Enumerator::Lazy#compact](https://docs.ruby-lang.org/en/3.1/Enumerator/Lazy.html#method-i-compact))
+* [4.1](4.1.md#sorting-in-array-and-enumerable-uses-mergesort) CRuby implementation and platform changes: Sorting in `Array` and `Enumerable` uses mergesort ([Array#sort](https://docs.ruby-lang.org/en/4.1/Array.html#method-i-sort), [Enumerable#sort_by](https://docs.ruby-lang.org/en/4.1/Enumerable.html#method-i-sort_by))
 -->
 
 ### `Range`
@@ -746,6 +773,10 @@ Included in many classes to implement comparison methods. Once class defines a m
   ```ruby
   (Time.new(2024, 12, 20)..Time.new(2024, 12, 24)).step(24*60*60).to_a
   #=> [2024-12-20 00:00:00 +0200, 2024-12-21 00:00:00 +0200, 2024-12-22 00:00:00 +0200, 2024-12-23 00:00:00 +0200, 2024-12-24 00:00:00 +0200]
+  ```
+* [4.1](4.1.md#rangeclamp) [Range#clamp](https://docs.ruby-lang.org/en/4.1/Range.html#method-i-clamp) limits both endpoints to the supplied bounds.
+  ```ruby
+  (1..120).clamp(25...100) #=> 25...100
   ```
 
 <!--
@@ -768,6 +799,7 @@ Included in many classes to implement comparison methods. Once class defines a m
 * [3.1](3.1.md#arrayintersect) [#intersect?](https://docs.ruby-lang.org/en/3.1/Array.html#method-i-intersect-3F)
 * [3.4](3.4.md#arrayfetch_values) [#fetch_values](https://docs.ruby-lang.org/en/4.0/Array.html#method-i-fetch_values)
 * [4.0](4.0.md#arrayfind-and-rfind) [#rfind](https://docs.ruby-lang.org/en/4.0/Array.html#method-i-rfind)
+* [4.1](4.1.md#arrayindex-find_index-and-rindex-accept-offset) [Array#index](https://docs.ruby-lang.org/en/4.1/Array.html#method-i-index), [#find_index](https://docs.ruby-lang.org/en/4.1/Array.html#method-i-find_index), and [#rindex](https://docs.ruby-lang.org/en/4.1/Array.html#method-i-rindex) accept `offset:` to start searching at a given index.
 
 
 <!--
@@ -850,6 +882,7 @@ Included in many classes to implement comparison methods. Once class defines a m
 <!--
 * **2.5** `#to_s` as alias to `#inspect`
 * [4.0](4.0.md#to_set-methods-shouldnt-be-used-with-arguments) Core classes and modules: `Set`: `#to_set` methods shouldn't be used with arguments ([Set#to_set](https://docs.ruby-lang.org/en/4.0/Set.html#method-i-to_set), [Enumerable#to_set](https://docs.ruby-lang.org/en/4.0/Enumerable.html#method-i-to_set).)
+* [4.1](4.1.md#setto_set-rangeto_set-and-enumerableto_set-reject-positional-arguments) Core classes and modules: Collections and enumeration: `Set#to_set`, `Range#to_set`, and `Enumerable#to_set` reject positional arguments ([Set#to_set](https://docs.ruby-lang.org/en/4.1/Set.html#method-i-to_set), [Range#to_set](https://docs.ruby-lang.org/en/4.1/Range.html#method-i-to_set), [Enumerable#to_set](https://docs.ruby-lang.org/en/4.1/Enumerable.html#method-i-to_set))
 -->
 
 ### Other collections
@@ -862,6 +895,7 @@ Included in many classes to implement comparison methods. Once class defines a m
 * [3.3](3.3.md#objectspaceweakkeymap) [ObjectSpace::WeakKeyMap](https://docs.ruby-lang.org/en/3.3/ObjectSpace/WeakKeyMap.html) introduced
 * [3.3](3.3.md#objectspaceweakmapdelete) [ObjectSpace::WeakMap#delete](https://docs.ruby-lang.org/en/3.3/ObjectSpace/WeakMap.html#method-i-delete)
 * [3.3](3.3.md#threadqueuefreeze-and-sizedqueuefreeze-raise-typeerror) [Thread::Queue#freeze](https://docs.ruby-lang.org/en/3.3/Thread/Queue.html#method-i-freeze) and [Thread::SizedQueue#freeze](https://docs.ruby-lang.org/en/3.3/Thread/SizedQueue.html#method-i-freeze) raise `TypeError`.
+* [4.1](4.1.md#envfetch_values) [ENV.fetch_values](https://docs.ruby-lang.org/en/4.1/ENV.html#method-c-fetch_values) fetches several environment variables at once, like `Hash#fetch_values`.
 
 
 
@@ -899,6 +933,13 @@ Included in many classes to implement comparison methods. Once class defines a m
 * [4.0](4.0.md#pathname-became-a-core-class) **[Pathname](https://docs.ruby-lang.org/en/4.0/Pathname.html) became a core class**
 * [4.0](4.0.md#ioselect-accepts-floatinfinity-as-a-timeout-argument) [IO.select](https://docs.ruby-lang.org/en/4.0/IO.html#method-c-select) accepts `Float::INFINITY` as a timeout argument.
 * [4.0](4.0.md#sockettcp--tcpsocketnew-accepts-open_timeout-argument) [Socket.tcp](https://docs.ruby-lang.org/en/4.0/Socket.html#method-c-tcp) and [TCPSocket.new](https://docs.ruby-lang.org/en/4.0/TCPSocket.html#method-c-new): accept `open_timeout:` argument
+* [4.1](4.1.md#dirglob-follows-directory-symlinks-with-) [Dir.glob](https://docs.ruby-lang.org/en/4.1/Dir.html#method-c-glob) follows directory symlinks with `***/`.
+* [4.1](4.1.md#dirscan-and-dirscan) [Dir.scan](https://docs.ruby-lang.org/en/4.1/Dir.html#method-c-scan) and [Dir#scan](https://docs.ruby-lang.org/en/4.1/Dir.html#method-i-scan) return directory entries with their file types.
+* [4.1](4.1.md#dirmkdir-rmdir-fileunlink-and-delete-can-operate-on-directory-trees) [Dir.mkdir](https://docs.ruby-lang.org/en/4.1/Dir.html#method-c-mkdir) and [.rmdir](https://docs.ruby-lang.org/en/4.1/Dir.html#method-c-rmdir) accept `parents:`, and [File.unlink](https://docs.ruby-lang.org/en/4.1/File.html#method-c-unlink) and [.delete](https://docs.ruby-lang.org/en/4.1/File.html#method-c-delete) accept `recursive:` for directory trees.
+* [4.1](4.1.md#read-write-pread-and-pwrite-take-offset-before-length-and-return-short-transfers) [IO::Buffer#read](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-i-read) and [#write](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-i-write) take the buffer offset before the maximum length, as do [#pread](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-i-pread) and [#pwrite](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-i-pwrite). Short transfers return immediately.
+* [4.1](4.1.md#advance) [IO::Buffer#advance](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-i-advance) skips bytes at the start of a buffer view without moving the underlying data.
+* [4.1](4.1.md#source) [IO::Buffer#source](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-i-source) returns the object backing a view, such as the parent buffer of a slice.
+* [4.1](4.1.md#bit_count) [IO::Buffer#bit_count](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-i-bit_count) counts set bits in a buffer or a range of bytes.
 
 <!--
 * **2.0** `File.fnmatch?` now expands braces in the pattern if File::FNM_EXTGLOB option is given.
@@ -909,6 +950,7 @@ Included in many classes to implement comparison methods. Once class defines a m
 * [2.7](2.7.md#dirglob-and-dir-not-allow-0-separated-patterns) `Dir.glob` and `Dir.[]` not allow `\0`-separated patterns ([Dir.glob](https://ruby-doc.org/core-2.7.0/Dir.html#method-c-glob))
 * [2.7](2.7.md#fileextname-returns-a--string-at-a-name-ending-with-a-dot) `File.extname` returns a `"."` string at a name ending with a dot. ([File.extname](https://bugs.ruby-lang.org/issues/15267))
 * [3.0](3.0.md#dirglob-and-dir-result-sorting) `Dir.glob` and `Dir.[]` result sorting ([Dir.glob](https://docs.ruby-lang.org/en/3.0.0/Dir.html#method-c-glob))
+* [4.1](4.1.md#iobuffermap_alignment) Core classes and modules: Filesystem and IO: `IO::Buffer`: `IO::Buffer::MAP_ALIGNMENT` ([IO::Buffer::MAP_ALIGNMENT](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#MAP_ALIGNMENT), [IO::Buffer.map](https://docs.ruby-lang.org/en/4.1/IO/Buffer.html#method-c-map))
 -->
 
 ## Exceptions
@@ -959,6 +1001,7 @@ This section covers exception raising/handling behavior changes, as well as chan
 * [3.4](3.4.md#exception-backtrace_locations-can-be-set-programmatically) **[#backtrace_locations](https://docs.ruby-lang.org/en/4.0/Exception.html#method-i-backtrace_locations) can be set programmatically** on [Exception#set_backtrace](https://docs.ruby-lang.org/en/4.0/Exception.html#method-i-set_backtrace) and [Kernel#raise](https://docs.ruby-lang.org/en/4.0/Kernel.html#method-i-raise)
 * [3.4](3.4.md#backtrace-formatting-adjustments) Backtrace formatting adjustments: backtick is replaced with singular quote, and module name added to labels in the call stack.
 * [4.0](4.0.md#threadraisefiberraise-cause-keyword-argument) [Thread#raise](https://docs.ruby-lang.org/en/4.0/Thread.html#method-i-raise) and [Fiber#raise](https://docs.ruby-lang.org/en/4.0/Fiber.html#method-i-raise): `cause:` keyword argument
+* [4.1](4.1.md#abstractmethoderror) `AbstractMethodError` to signal a missing subclass implementation (some previously erroneously used `NotImplementedError` for it).
 
 <!--
 * [2.5](2.5.md#backtrace-and-error-message-in-reverse-order) Backtrace and error message are (experimentally) displayed in a reverse order.
@@ -996,6 +1039,8 @@ This section covers exception raising/handling behavior changes, as well as chan
 * [2.5](2.5.md#threadfetch) [#fetch](https://ruby-doc.org/core-2.6/Thread.html#method-i-fetch) is to `Thread#[]` like `Hash#fetch` is to `Hash#[]`: it allows to reliably get Fiber-local variable, raising or providing default value when it isn't defined
 * [3.0](3.0.md#threadignore_deadlock-accessor) [.ignore_deadlock](https://docs.ruby-lang.org/en/3.0.0/Thread.html#method-c-ignore_deadlock)/[.ignore_deadlock=](https://docs.ruby-lang.org/en/3.0.0/Thread.html#method-c-ignore_deadlock-3D)
 * [3.1](3.1.md#threadnative_thread_id) [#native_thread_id](https://docs.ruby-lang.org/en/3.1/Thread.html#method-i-native_thread_id)
+* [4.1](4.1.md#threadmonitor) The reentrant lock `Monitor` becomes a core class, [Thread::Monitor](https://docs.ruby-lang.org/en/4.1/Thread/Monitor.html).
+* [4.1](4.1.md#threadthread_variable_set-deletes-the-key-when-given-nil) [Thread#thread_variable_set](https://docs.ruby-lang.org/en/4.1/Thread.html#method-i-thread_variable_set) deletes the key when given `nil`.
 
 ### `Process`
 
@@ -1028,6 +1073,8 @@ This section covers exception raising/handling behavior changes, as well as chan
 * [3.4](3.4.md#fiberschedulerblocking_operation_wait) [Fiber::Scheduler#blocking_operation_wait](https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html#method-i-blocking_operation_wait)
 * [4.0](4.0.html#fiberscheduler): [#fiber_interrupt](https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html#method-i-fiber_interrupt), [#yield](https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html#method-i-yield), and [#io_close](https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html#method-i-io_close) hooks added
 * [4.0](4.0.md#io_write-is-invoked-on-buffer-flush) [Fiber::Scheduler#io_write](https://docs.ruby-lang.org/en/4.0/Fiber/Scheduler.html#method-i-io_write) is invoked on buffer flush
+* [4.1](4.1.md#fiberschedulerfiber_interrupt-is-required) [Fiber::Scheduler#fiber_interrupt](https://docs.ruby-lang.org/en/4.1/Fiber/Scheduler.html#method-i-fiber_interrupt) is now required by `Fiber.set_scheduler`.
+* [4.1](4.1.md#fiberschedulerio_read-io_write-io_pread-and-io_pwrite-change-transfer-arguments) Scheduler IO hooks such as [Fiber::Scheduler#io_read](https://docs.ruby-lang.org/en/4.1/Fiber/Scheduler.html#method-i-io_read) now take the offset before the maximum length, matching `IO::Buffer`.
 
 
 <!--
@@ -1043,20 +1090,51 @@ This section covers exception raising/handling behavior changes, as well as chan
 * [3.1](3.1.md#ractors-can-access-module-instance-variables) Ractors can access module instance variables
 * [3.4](3.4.md#require-works-in-ractors) `require` works in Ractors
 * [3.4](3.4.md#main) [.main?](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-main-3F)
-* [3.4](3.4.md#and-) [.[]](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D), [.[]=](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D-3D), and [.store_if_absent](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-store_if_absent)
+* [3.4](3.4.md#-and-) [.[]](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D), [.[]=](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D-3D), and [.store_if_absent](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-store_if_absent)
 * [4.0](4.0.md#ractorport) **[Ractor::Port](https://docs.ruby-lang.org/en/4.0/Ractor/Port.html) as a mechanism of data exchange between ractors.**
   ```ruby
   port = Ractor::Port.new
   server = Ractor.new(port) { |p| p << 'ping' }
-  port.recieve #=> "ping"
+  port.receive #=> "ping"
   ```
   * [4.0](4.0.md#select-semantic-changed) [.select](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-select) semantic changed
 * [4.0](4.0.md#methods-for-waiting-for-a-ractor) `#take` is replaced by [#join](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-i-join) and [#value](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-i-value).
 * [4.0](4.0.md#shareable_proc-and-shareable_lambda) [.shareable_proc](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-shareable_proc) and [.shareable_lambda](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-shareable_lambda))
+* [4.1](4.1.md#ractorportreceive-ractorreceive-and-select-accept-timeout) [Ractor::Port#receive](https://docs.ruby-lang.org/en/4.1/Ractor/Port.html#method-i-receive), [Ractor.receive](https://docs.ruby-lang.org/en/4.1/Ractor.html#method-c-receive), and [.select](https://docs.ruby-lang.org/en/4.1/Ractor.html#method-c-select) accept `timeout:`.
+* [4.1](4.1.md#ractormonitor-sends-ractor-status-instead-of-a-status-symbol) [Ractor#monitor](https://docs.ruby-lang.org/en/4.1/Ractor.html#method-i-monitor) sends `[ractor, status]` so one port can monitor multiple workers.
+* [4.1](4.1.md#ractoralive) [Ractor#alive?](https://docs.ruby-lang.org/en/4.1/Ractor.html#method-i-alive-3F) checks whether a Ractor is still running.
+* [4.1](4.1.md#ractorvalue-returns-the-workers-result-only-once) [Ractor#value](https://docs.ruby-lang.org/en/4.1/Ractor.html#method-i-value) returns the result only once.
+* [4.1](4.1.md#ractornew-can-capture-shareable-variables) **[Ractor.new](https://docs.ruby-lang.org/en/4.1/Ractor.html#method-c-new) blocks can capture shareable values** from outer variables that are never reassigned.
+  ```ruby
+  ext = "csv".freeze
+  Ractor.new { "sales.#{ext}" }.value #=> "sales.csv"
+  ```
+* [4.1](4.1.md#classes-and-modules-belong-to-their-creating-ractor) **Only the Ractor that created a class or module can modify it.** Workers can now define classes under their own namespaces.
+* [4.1](4.1.md#kernelload-runs-on-the-main-ractor) [Kernel#load](https://docs.ruby-lang.org/en/4.1/Kernel.html#method-i-load) runs on the main Ractor, just like `require`.
 
 <!--
 * [3.4](3.4.md#store_if_absent) Core classes and modules: `Ractor`: `.store_if_absent` ([Ractor.store_if_absent](https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-store_if_absent))
+* [4.1](4.1.md#additional-ractor-compatibility-changes) Core classes and modules: Concurrency: `Ractor` improvements: Additional `Ractor` compatibility changes (—)
 -->
+
+## Parsing and introspection
+
+CRuby has used [Prism by default since Ruby 3.4](3.4.md#cruby-implementation-changes). For parsing source text, [Ruby recommends the `prism` gem](https://docs.ruby-lang.org/en/4.1/RubyVM/AbstractSyntaxTree.html). To inspect a method or block, the parser that compiled it matters.
+
+* **[4.1](4.1.md#rubyprism) [Ruby::Prism](https://docs.ruby-lang.org/en/4.1/Ruby/Prism.html) exposes the interpreter’s built-in parser when Ruby runs with Prism.**
+* [4.1](4.1.md#methodsyntax_tree-unboundmethodsyntax_tree-and-procsyntax_tree) [Method#syntax_tree](https://docs.ruby-lang.org/en/4.1/Method.html#method-i-syntax_tree), [UnboundMethod#syntax_tree](https://docs.ruby-lang.org/en/4.1/UnboundMethod.html#method-i-syntax_tree), and [Proc#syntax_tree](https://docs.ruby-lang.org/en/4.1/Proc.html#method-i-syntax_tree) return nodes from the original parser. With Prism you get `Ruby::Prism` nodes, and with `parse.y` you get `RubyVM::AbstractSyntaxTree` nodes.
+* [4.1](4.1.md#methodsource_range-unboundmethodsource_range-and-procsource_range) [Method#source_range](https://docs.ruby-lang.org/en/4.1/Method.html#method-i-source_range), [UnboundMethod#source_range](https://docs.ruby-lang.org/en/4.1/UnboundMethod.html#method-i-source_range), and [Proc#source_range](https://docs.ruby-lang.org/en/4.1/Proc.html#method-i-source_range) identify the exact span of a definition in the source file.
+* [4.1](4.1.md#threadbacktracelocationsyntax_tree) [Thread::Backtrace::Location#syntax_tree](https://docs.ruby-lang.org/en/4.1/Thread/Backtrace/Location.html#method-i-syntax_tree) returns the syntax tree at a backtrace location.
+* [4.1](4.1.md#threadbacktracelocationsource_range) [Thread::Backtrace::Location#source_range](https://docs.ruby-lang.org/en/4.1/Thread/Backtrace/Location.html#method-i-source_range) pinpoints the expression in the source file.
+
+### `RubyVM::AbstractSyntaxTree`
+
+This experimental CRuby API uses `parse.y`. Its `.parse` method works with either parser setting, but `.of` raises `RuntimeError` for code compiled by Prism. In Ruby 4.1, use [`#syntax_tree`](4.1.md#methodsyntax_tree-unboundmethodsyntax_tree-and-procsyntax_tree) to inspect that code.
+
+* [2.6](2.6.md#rubyvmabstractsyntaxtree) **[RubyVM::AbstractSyntaxTree](https://ruby-doc.org/core-2.6/RubyVM/AbstractSyntaxTree.html) introduced**
+* [3.2](3.2.md#error_tolerant-true-option-for-parsing) [.parse](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree.html#method-c-parse): `error_tolerant: true` option for parsing
+* [3.2](3.2.md#keep_tokens-true-option-for-parsing) [.parse](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree.html#method-c-parse): `keep_tokens: true` option for parsing, allowing access to [Node#tokens](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree/Node.html#method-i-tokens) and [Node#all_tokens](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree/Node.html#method-i-all_tokens).
+* [3.4](3.4.md#rubyvmabstractsyntaxtreenodelocations) [Node#locations](https://docs.ruby-lang.org/en/4.0/RubyVM/AbstractSyntaxTree/Node.html#method-i-locations) and [Location](https://docs.ruby-lang.org/en/4.0/RubyVM/AbstractSyntaxTree/Location.html)
 
 ## Debugging and internals
 
@@ -1066,6 +1144,10 @@ This section covers exception raising/handling behavior changes, as well as chan
 <!--
 * [2.7](2.7.md#resolve_feature_path-behavior-for-loaded-features-fixed) `$LOAD_PATH.resolve_feature_path` behavior for loaded features fixed
 * [3.1](3.1.md#load_pathresolve_feature_path-does-not-raise) `$LOAD_PATH.resolve_feature_path` does not raise ([doc/globals.rdoc](https://docs.ruby-lang.org/en/3.1/globals_rdoc.html))
+* [4.1](4.1.md#lazy-loading-for-error-display) CRuby implementation and platform changes: Lazy loading for error display (—)
+* [4.1](4.1.md#ruby_max_cpu-defaults-to-the-cpu-count) CRuby implementation and platform changes: `RUBY_MAX_CPU` defaults to the CPU count (—)
+* [4.1](4.1.md#mn-thread-scheduling-options-in-ruby_mn_threads) CRuby implementation and platform changes: M:N thread scheduling options in `RUBY_MN_THREADS` (—)
+* [4.1](4.1.md#jit-updates) CRuby implementation and platform changes: JIT updates ([RubyVM::ZJIT.max_compile_time_ns](https://docs.ruby-lang.org/en/4.1/RubyVM/ZJIT.html#method-c-max_compile_time_ns), [RubyVM::ZJIT.max_compile_time_ns=](https://docs.ruby-lang.org/en/4.1/RubyVM/ZJIT.html#method-c-max_compile_time_ns-3D), [RubyVM::ZJIT.total_compile_time_ns](https://docs.ruby-lang.org/en/4.1/RubyVM/ZJIT.html#method-c-total_compile_time_ns), [RubyVM::YJIT.max_compile_time_ns](https://docs.ruby-lang.org/en/4.1/RubyVM/YJIT.html#method-c-max_compile_time_ns), [RubyVM::YJIT.max_compile_time_ns=](https://docs.ruby-lang.org/en/4.1/RubyVM/YJIT.html#method-c-max_compile_time_ns-3D), [RubyVM::YJIT.total_compile_time_ns](https://docs.ruby-lang.org/en/4.1/RubyVM/YJIT.html#method-c-total_compile_time_ns))
 -->
 
 ### `Binding`
@@ -1100,11 +1182,17 @@ _Note: in the spirit of the rest of this reference, this section only describes 
 * [3.1](3.1.md#gc-measuring-total-time) Measuring total time spent in GC: [.measure_total_time](https://docs.ruby-lang.org/en/3.1/GC.html#method-c-measure_total_time), [.measure_total_time=](https://docs.ruby-lang.org/en/3.1/GC.html#method-c-measure_total_time-3D), [.stat](https://docs.ruby-lang.org/en/3.1/GC.html#method-c-stat) output updated, [.total_time](https://docs.ruby-lang.org/en/3.1/GC.html#method-c-total_time) added
 * [3.2](3.2.md#gclatest_gc_info-add-need_major_by-key) [GC.latest_gc_info](https://docs.ruby-lang.org/en/3.2/GC.html#method-c-latest_gc_info): add `need_major_gc:` key
 * [3.4](3.4.md#gcconfig) [GC.config](https://docs.ruby-lang.org/en/4.0/GC.html#method-c-config) and ability to disable major GC.
+* [4.1](4.1.md#per-ractor-garbage-collection-and-changes-to-gc-and-objectspace) **Each Ractor can collect its own heap** without stopping the others. [GC.stat](https://docs.ruby-lang.org/en/4.1/GC.html#method-c-stat) accepts `process: true` for totals across Ractors.
+* [4.1](4.1.md#gcauto_compact-is-marked-experimental) [GC.auto_compact](https://docs.ruby-lang.org/en/4.1/GC.html#method-c-auto_compact) is now experimental. Enabling it warns about performance and stability.
+* [4.1](4.1.md#gcprofilerconfigure-and-raw_data) [GC::Profiler.configure](https://docs.ruby-lang.org/en/4.1/GC/Profiler.html#method-c-configure) limits the number of retained records. [.raw_data](https://docs.ruby-lang.org/en/4.1/GC/Profiler.html#method-c-raw_data) accepts `limit:` and `since:`.
 
 
 <!--
 * **2.1** introduced the generational GC a.k.a RGenGC.
 * **2.2** Introduce incremental marking for major GC.
+* [4.1](4.1.md#gcstat-and-gcstat_heap-report-new-statistics) Core classes and modules: Internals: `GC.stat` and `GC.stat_heap` report new statistics ([GC.stat](https://docs.ruby-lang.org/en/4.1/GC.html#method-c-stat), [GC.stat_heap](https://docs.ruby-lang.org/en/4.1/GC.html#method-c-stat_heap))
+* [4.1](4.1.md#per-ractor-garbage-collection-in-cruby) CRuby implementation and platform changes: Per-Ractor garbage collection in CRuby (—)
+* [4.1](4.1.md#gc-heap-tuning-uses-byte-counts) CRuby implementation and platform changes: GC heap tuning uses byte counts (—)
 -->
 
 ### `TracePoint`
@@ -1120,14 +1208,6 @@ _Note: in the spirit of the rest of this reference, this section only describes 
 * [3.3](3.3.md#tracepoint-supports-rescue-event) [TracePoint](https://docs.ruby-lang.org/en/3.3/TracePoint.html#class-TracePoint-label-Events) supports `:rescue` event.
 
 
-### `RubyVM::AbstractSyntaxTree`
-
-* [2.6](2.6.md#rubyvmabstractsyntaxtree) **[RubyVM::AbstractSyntaxTree](https://ruby-doc.org/core-2.6/RubyVM/AbstractSyntaxTree.html) introduced**
-* [3.2](3.2.md#error_tolerant-true-option-for-parsing) [.parse](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree.html#method-c-parse): `error_tolerant: true` option for parsing
-* [3.2](3.2.md#keep_tokens-true-option-for-parsing) [.parse](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree.html#method-c-parse): `keep_tokens: true` option for parsing, allowing access to [Node#tokens](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree/Node.html#method-i-tokens) and [Node#all_tokens](https://docs.ruby-lang.org/en/3.2/RubyVM/AbstractSyntaxTree/Node.html#method-i-all_tokens).
-* [3.4](3.4.md#rubyvmabstractsyntaxtreenodelocations) [Node#locations](https://docs.ruby-lang.org/en/4.0/RubyVM/AbstractSyntaxTree/Node.html#method-i-locations) and [Location](https://docs.ruby-lang.org/en/4.0/RubyVM/AbstractSyntaxTree/Location.html)
-
-
 ### `RubyVM::InstructionSequence`
 
 `InstructionSequence` is an API to interact with Ruby virtual machine bytecode. It is implementation-specific.
@@ -1137,6 +1217,7 @@ _Note: in the spirit of the rest of this reference, this section only describes 
 * **2.3** [#to_binary](https://docs.ruby-lang.org/en/2.3.0/RubyVM/InstructionSequence.html#method-i-to_binary)
 * **2.3** [.load_from_binary](https://docs.ruby-lang.org/en/2.3.0/RubyVM/InstructionSequence.html#method-c-load_from_binary) and [.load_from_binary_extra_data](https://docs.ruby-lang.org/en/2.3.0/RubyVM/InstructionSequence.html#method-c-load_from_binary_extra_data)
 * [2.5](2.5.md#rubyvminstructionsequence-new-methods) [#each_child](https://ruby-doc.org/core-2.5.0/RubyVM/InstructionSequence.html#method-i-each_child), [#trace_points](https://ruby-doc.org/core-2.5.0/RubyVM/InstructionSequence.html#method-i-trace_points)
+* [4.1](4.1.md#rubyvminstructionsequenceload_from_binary-accepts-file-paths) [RubyVM::InstructionSequence.load_from_binary](https://docs.ruby-lang.org/en/4.1/RubyVM/InstructionSequence.html#method-c-load_from_binary) accepts file and path arguments.
 
 <!--
 
@@ -1155,6 +1236,7 @@ _Note: in the spirit of the rest of this reference, this section only describes 
 ### `ObjectSpace`
 
 * [3.2](3.2.md#objectspace-dumping-object-shapes) [ObjectSpace#dump_all](https://docs.ruby-lang.org/en/3.2/ObjectSpace.html#method-i-dump_all) allow to dump _object shapes_, a concept introduced in Ruby 3.2.
+* [4.1](4.1.md#objectspace_id2ref-and-count_nodes-were-removed) `ObjectSpace._id2ref` and `ObjectSpace.count_nodes` were removed.
 
 
 ## Deeper topics
@@ -1177,6 +1259,16 @@ Refinements are hygienic replacement for reopening of classes and modules. They 
   * [3.2](3.2.md#moduleused_refinements) [Module.used_refinements](https://docs.ruby-lang.org/en/3.2/Module.html#method-c-used_refinements) to check which refinements are active in the current context; and
   * [3.2](3.2.md#refinementrefined_class) [Refinement#refined_class](https://docs.ruby-lang.org/en/3.2/Refinement.html#method-i-refined_class) to see what class/module they refine.
   * [3.3](3.3.md#refinementrefined_class-is-renamed-to-refinementtarget) `Refinement#refined_class` is renamed to [Refinement#target](https://docs.ruby-lang.org/en/3.3/Refinement.html#method-i-target).
+* [4.1](4.1.md#procrefined) **[Proc#refined](https://docs.ruby-lang.org/en/4.1/Proc.html#method-i-refined)** applies refinements to a single proc without changing the surrounding scope.
+  ```ruby
+  module Labels
+    refine String do
+      def label = upcase
+    end
+  end
+  ->(s) { s.label }.refined(Labels).call("csv") #=> "CSV"
+  ```
+* [4.1](4.1.md#super-through-refinements-and-mixins) A refinement’s `super` can call a module method that in turn calls `super` further up the ancestor chain.
 
 
 ### Freezing
@@ -1203,6 +1295,8 @@ Freezing of object makes its state immutable. The important thing about freezing
 * [3.0](3.0.md#symbolname) [Symbol#name](https://docs.ruby-lang.org/en/3.0.0/Symbol.html#method-i-name) method that returns a frozen string equivalent of the symbol (`Symbol#to_s` returns mutable one, and changing it to be frozen would cause too much incompatibilities)
 * [3.2](3.2.md#stringdedup-as-an-alias-for--string) [String#dedup](https://docs.ruby-lang.org/en/3.2/String.html#method-i-dedup) as an alias for `-"string"`
 * [3.4](3.4.md#warning-to-prepare-for-freezing-string-literals-in-ruby-35) Warning to prepare for freezing string literals in Ruby 3.5
+* [4.1](4.1.md#symbolto_s-returns-a-frozen-string) [Symbol#to_s](https://docs.ruby-lang.org/en/4.1/Symbol.html#method-i-to_s) returns a frozen string, like `Symbol#name`.
+* [4.1](4.1.md#regexpnew-returns-a-frozen-regexp) [Regexp.new](https://docs.ruby-lang.org/en/master/Regexp.html#method-c-new) returns frozen regexps, except for instances of subclasses.
 
 
 ## Appendix: Covered Ruby versions release dates
@@ -1221,6 +1315,7 @@ Freezing of object makes its state immutable. The important thing about freezing
 * [3.3](3.3.md) — 2023
 * [3.4](3.4.md) — 2024
 * [4.0](4.0.md) — 2025
+* [4.1](4.1.md) — 2026
 
 <!--
 * [4.0](4.0.md#side-effects-of-the-changelog) Side effects of the changelog (—)

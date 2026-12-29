@@ -73,6 +73,11 @@ chapters:
       path: "/evolution.html#fiber"
     - title: "<code>Ractor</code>"
       path: "/evolution.html#ractor"
+  - title: Parsing and introspection
+    path: "/evolution.html#parsing-and-introspection"
+    children:
+    - title: "<code>RubyVM::AbstractSyntaxTree</code>"
+      path: "/evolution.html#rubyvmabstractsyntaxtree"
   - title: Debugging and internals
     path: "/evolution.html#debugging-and-internals"
     children:
@@ -82,8 +87,6 @@ chapters:
       path: "/evolution.html#gc"
     - title: "<code>TracePoint</code>"
       path: "/evolution.html#tracepoint"
-    - title: "<code>RubyVM::AbstractSyntaxTree</code>"
-      path: "/evolution.html#rubyvmabstractsyntaxtree"
     - title: "<code>RubyVM::InstructionSequence</code>"
       path: "/evolution.html#rubyvminstructionsequence"
     - title: "<code>ObjectSpace</code>"
