@@ -66,6 +66,7 @@ As Ruby is highly object-oriented language, most of the changes can be associate
 * [4.0](4.0.md#ruby-new-top-level-module) [Ruby](https://docs.ruby-lang.org/en/4.0/Ruby.html) top-level module
 * [4.0](4.0.md#rubybox-a-new-concept-for-isolated-code-loading) **[Ruby::Box](https://docs.ruby-lang.org/en/4.0/Ruby/Box.html): a new concept for isolated code loading**
 * [4.0](4.0.md#logical-operators-can-continue-on-the-next-line) Logical operators can continue on the next line
+* [4.1](4.1.md#rubybox-usability-improvements) [Ruby::Box](https://docs.ruby-lang.org/en/4.1/Ruby/Box.html) improves gem loading, method and class lookup, output redirection, and subprocess status reporting.
 
 <!--
 * **2.0** No warning for unused variables starting with `_`

@@ -134,6 +134,8 @@ chapters:
     children:
     - title: "<code>Kernel#autoload_relative</code> and <code>Module#autoload_relative</code>"
       path: "/4.1.html#kernelautoload_relative-and-moduleautoload_relative"
+    - title: "<code>Ruby::Box</code> usability improvements"
+      path: "/4.1.html#rubybox-usability-improvements"
     - title: Class and Module
       path: "/4.1.html#class-and-module"
       children:
