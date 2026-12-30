@@ -103,6 +103,23 @@ chapters:
 - title: Ruby 4.1
   path: "/4.1.html"
   is_version: true
+  published_at: '2026-12-30'
+  description: |
+    <p><strong>Highlights:</strong></p>
+
+    <ul>
+      <li>Method definitions: trailing commas and <code>&amp;nil</code></li>
+      <li><code>autoload_relative</code></li>
+      <li><code>Range#clamp</code></li>
+      <li>Source code introspection and <code>Ruby::Prism</code></li>
+      <li><code>AbstractMethodError</code></li>
+      <li>Binary data packing and unpacking</li>
+      <li>Ractor improvements</li>
+      <li><code>Ruby::Box</code> usability improvements</li>
+      <li><code>IO::Buffer</code> improvements</li>
+    </ul>
+
+    <p><a href="https://rubyreferences.github.io/rubychanges/4.1.html">Read more »</a></p>
   children:
   - title: Highlights
     path: "/4.1.html#highlights"
@@ -346,6 +363,8 @@ chapters:
       path: "/4.1.html#windows-limits-and-platform-requirements"
     - title: JIT updates
       path: "/4.1.html#jit-updates"
+  - title: Side effects of the changelog
+    path: "/4.1.html#side-effects-of-the-changelog"
 - title: Ruby 4.0
   path: "/4.0.html"
   is_version: true
@@ -478,7 +497,7 @@ chapters:
 - title: Ruby 3.4
   path: "/3.4.html"
   is_version: true
-  published_at: '2023-12-25'
+  published_at: '2024-12-25'
   description: |
     <p><strong>Highlights:</strong></p>
 
@@ -710,7 +729,7 @@ chapters:
 - title: Ruby 3.2
   path: "/3.2.html"
   is_version: true
-  published_at: '2022-02-04'
+  published_at: '2023-02-04'
   description: |
     <p><strong>Highlights:</strong></p>
 

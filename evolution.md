@@ -1091,7 +1091,7 @@ This section covers exception raising/handling behavior changes, as well as chan
 * <span class="ruby-version">[3.1](3.1.md#ractors-can-access-module-instance-variables)</span> Ractors can access module instance variables
 * <span class="ruby-version">[3.4](3.4.md#require-works-in-ractors)</span> `require` works in Ractors
 * <span class="ruby-version">[3.4](3.4.md#main)</span> <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-main-3F"><code>.main?</code></a>
-* <span class="ruby-version">[3.4](3.4.md#-and-)</span> <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D"><code>.[]</code></a>, <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D-3D"><code>.[]=</code></a>, and <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-store_if_absent"><code>.store_if_absent</code></a>
+* <span class="ruby-version">[3.4](3.4.md#and-)</span> <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D"><code>.[]</code></a>, <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-5B-5D-3D"><code>.[]=</code></a>, and <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor.html#method-c-store_if_absent"><code>.store_if_absent</code></a>
 * <span class="ruby-version">[4.0](4.0.md#ractorport)</span> **<a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.0/Ractor/Port.html"><code>Ractor::Port</code></a> as a mechanism of data exchange between ractors.**
   ```ruby
   port = Ractor::Port.new
@@ -1297,7 +1297,7 @@ Freezing of object makes its state immutable. The important thing about freezing
 * <span class="ruby-version">[3.2](3.2.md#stringdedup-as-an-alias-for--string)</span> <a class="ruby-doc" href="https://docs.ruby-lang.org/en/3.2/String.html#method-i-dedup"><code>String#dedup</code></a> as an alias for `-"string"`
 * <span class="ruby-version">[3.4](3.4.md#warning-to-prepare-for-freezing-string-literals-in-ruby-35)</span> Warning to prepare for freezing string literals in Ruby 3.5
 * <span class="ruby-version">[4.1](4.1.md#symbolto_s-returns-a-frozen-string)</span> <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.1/Symbol.html#method-i-to_s"><code>Symbol#to_s</code></a> returns a frozen string, like `Symbol#name`.
-* <span class="ruby-version">[4.1](4.1.md#regexpnew-returns-a-frozen-regexp)</span> <a class="ruby-doc" href="https://docs.ruby-lang.org/en/master/Regexp.html#method-c-new"><code>Regexp.new</code></a> returns frozen regexps, except for instances of subclasses.
+* <span class="ruby-version">[4.1](4.1.md#regexpnew-returns-a-frozen-regexp)</span> <a class="ruby-doc" href="https://docs.ruby-lang.org/en/4.1/Regexp.html#method-c-new"><code>Regexp.new</code></a> returns frozen regexps, except for instances of subclasses.
 
 
 ## Appendix: Covered Ruby versions release dates[](#appendix-covered-ruby-versions-release-dates)
@@ -1320,5 +1320,6 @@ Freezing of object makes its state immutable. The important thing about freezing
 
 <!--
 * <span class="ruby-version">[4.0](4.0.md#side-effects-of-the-changelog)</span> Side effects of the changelog (—)
+* <span class="ruby-version">[4.1](4.1.md#side-effects-of-the-changelog)</span> Side effects of the changelog (—)
 
 -->
