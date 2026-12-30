@@ -5,7 +5,8 @@ $LOAD_PATH.unshift '_src/lib/'
 require 'kramdown'
 require 'util'
 
-files = [*('2.4'..'2.7'), *('3.0'..'3.4'), '4.0'].map(&'_src/%s.md'.method(:%))
+files = Dir['_src/*.md'].grep(%r{\A_src/\d+\.\d+\.md\z})
+files.sort_by! { |path| File.basename(path, '.md').split('.').map(&:to_i) }
 
 list = []
 
@@ -43,10 +44,12 @@ IGNORE = [
 list.each { _1[:full_title] = _1.values_at(:nested, :title).flatten.compact.join(': ') }
 list.reject! { _1.values_at(:title, :nested).flatten.intersect?(IGNORE) || _1[:section] }
 
-known = File.read('_src/evolution.md').scan(/\[(\d\.\d)\]\(\1\.md#(.+?)\)/m)
+known = File.read('_src/evolution.md').scan(/\[(\d+\.\d+)\]\(\1\.(?:md|html)#([^)]+)\)/)
 
+# GFM can leave a leading dash when a heading starts with punctuation.
+known.each { |_, id| id.delete_prefix!('-') }
 list.reject! { known.include?(_1.values_at(:version, :id)) }
 
-puts(list.map { |row|
-  '* [%{version}](%{file}#%{id}) %{full_title} (%{documentation})' % DEFAULTS.merge(row)
-}.join("\n"))
+list.each do |row|
+  puts '* [%{version}](%{file}#%{id}) %{full_title} (%{documentation})' % DEFAULTS.merge(row)
+end

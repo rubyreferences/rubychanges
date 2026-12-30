@@ -85,6 +85,13 @@
                           {% for subsubsection in subsection.children %}
                             <li>
                               <a href="{{ site.baseurl }}{{ subsubsection.path }}" {% if page.url == subsubsection.path %}class="active"{% endif %}> {{ subsubsection.title }}</a>
+                              {% if subsubsection.children %}
+                                <ul class="subsection">
+                                  {% for entry in subsubsection.children %}
+                                    <li><a href="{{ site.baseurl }}{{ entry.path }}">{{ entry.title }}</a></li>
+                                  {% endfor %}
+                                </ul>
+                              {% endif %}
                             </li>
                           {% endfor %}
                         </ul>

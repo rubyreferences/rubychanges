@@ -8,7 +8,7 @@ layout: none
     <description>{{ site.description | xml_escape }}</description>
     <link>{{ site.url }}</link>
     <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml" />
-    {% assign chapters  = site.data.book.chapters | where: "is_version", true | sort: "published_at" | reverse %}
+    {% assign chapters  = site.data.book.chapters | where: "is_version", true | where_exp: "chapter", "chapter.published_at" | sort: "published_at" | reverse %}
 
     {% for chapter in chapters %}
       <item>

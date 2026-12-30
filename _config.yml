@@ -2,9 +2,10 @@
 markdown: kramdown
 repository: rubyreferences/rubychanges
 title: Ruby Changes
-url: https://rubyreferences.github.io/rubychanges/
+url: https://rubyreferences.github.io/rubychanges
+description: Annotated Ruby changelogs and a history of the language by topic.
 
-exclude: ['README.md', 'Rakefile', 'Gemfile', 'Gemfile.lock', 'tmp']
+exclude: ['README.md', 'AGENTS.md', '.agents', 'Rakefile', 'Gemfile', 'Gemfile.lock', 'tmp']
 
 # plugins:
 #   - jekyll-readme-index

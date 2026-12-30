@@ -76,6 +76,8 @@ module TOC
       return {} if version == 'evolution'
 
       pub = text[/\*\*This document first published:\*\* (.+)\n/, 1] or fail "Published at not found: #{path}"
+      return {} if pub == 'Pending'
+
       desc = text[/\#\# Highlights\n(.+?)\n\#\# /m, 1] or fail "Description not found: #{path}"
       desc = desc
         .gsub(/\[(.+?)\]\(.+?\)/, '\1') # remove links
